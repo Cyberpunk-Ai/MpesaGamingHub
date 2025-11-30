@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Trophy, MessageCircle, Mail, Phone } from "lucide-react";
-import { SiWhatsapp, SiTwitter, SiInstagram, SiFacebook, SiYoutube } from "react-icons/si";
+import { SiWhatsapp, SiX, SiInstagram, SiFacebook, SiYoutube } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 
 export function Footer() {
@@ -24,8 +24,8 @@ export function Footer() {
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-[#25D366]" data-testid="social-whatsapp">
                 <SiWhatsapp className="h-5 w-5" />
               </Button>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-[#1DA1F2]" data-testid="social-twitter">
-                <SiTwitter className="h-5 w-5" />
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-white" data-testid="social-twitter">
+                <SiX className="h-5 w-5" />
               </Button>
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-[#E4405F]" data-testid="social-instagram">
                 <SiInstagram className="h-5 w-5" />
