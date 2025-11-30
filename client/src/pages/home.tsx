@@ -348,7 +348,7 @@ export default function Home() {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-display text-3xl font-bold mb-3">Why Choose GHX Gaming?</h2>
+            <h2 className="font-display text-3xl font-bold mb-3">Why Choose GameFlex?</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               The trusted platform for Kenyan gamers
             </p>

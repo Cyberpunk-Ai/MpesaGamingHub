@@ -60,7 +60,7 @@ export default function Register() {
       });
       toast({
         title: "Account created!",
-        description: "Welcome to GHX Gaming. You can now join tournaments!",
+        description: "Welcome to GameFlex. You can now join tournaments!",
       });
       navigate("/");
     } catch (error) {
@@ -88,7 +88,7 @@ export default function Register() {
                   <Trophy className="h-6 w-6 text-primary-foreground" />
                 </div>
                 <span className="font-display text-2xl font-bold tracking-tight">
-                  GHX<span className="text-primary">Gaming</span>
+                  Game<span className="text-primary">Flex</span>
                 </span>
               </Link>
               <h1 className="font-display text-4xl font-bold mb-4">
@@ -131,7 +131,7 @@ export default function Register() {
                   <Trophy className="h-6 w-6 text-primary-foreground" />
                 </div>
                 <span className="font-display text-2xl font-bold tracking-tight">
-                  GHX<span className="text-primary">Gaming</span>
+                  Game<span className="text-primary">Flex</span>
                 </span>
               </Link>
               <h1 className="font-display text-2xl font-bold">Create Account</h1>

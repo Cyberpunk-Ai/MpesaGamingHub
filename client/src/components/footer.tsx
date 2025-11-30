@@ -14,11 +14,11 @@ export function Footer() {
                 <Trophy className="h-5 w-5 text-primary-foreground" />
               </div>
               <span className="font-display text-xl font-bold tracking-tight">
-                GHX<span className="text-primary">Gaming</span>
+                Game<span className="text-primary">Flex</span>
               </span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              Kenya's premier esports tournament platform. Compete in PUBG Mobile, FIFA, COD Mobile & Free Fire tournaments and win real cash prizes.
+              East Africa's premier esports tournament platform. Compete in PUBG Mobile, FIFA, COD Mobile & Free Fire tournaments and win real cash prizes.
             </p>
             <div className="flex gap-2">
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-[#25D366]" data-testid="social-whatsapp">
@@ -91,11 +91,11 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2 text-muted-foreground">
                 <SiWhatsapp className="h-4 w-4 text-[#25D366]" />
-                <span>+254 700 000 000</span>
+                <span>+254 704 208 394</span>
               </li>
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Mail className="h-4 w-4" />
-                <span>support@ghxgaming.co.ke</span>
+                <span>support@gameflex.co.ke</span>
               </li>
               <li className="flex items-center gap-2 text-muted-foreground">
                 <MessageCircle className="h-4 w-4" />
@@ -107,7 +107,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} GHX Gaming. All rights reserved.
+            &copy; {new Date().getFullYear()} GameFlex. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <span>Payments powered by</span>

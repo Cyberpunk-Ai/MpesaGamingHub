@@ -92,10 +92,10 @@ export class MemStorage implements IStorage {
   private seedData() {
     const adminUser: User = {
       id: "admin-1",
-      phone: "0700000000",
+      phone: "0704208394",
       password: "admin123",
-      username: "GHX_Admin",
-      email: "admin@ghxgaming.co.ke",
+      username: "GameFlex_Admin",
+      email: "admin@gameflex.co.ke",
       role: "admin",
       walletBalance: 0,
       pendingWinnings: 0,

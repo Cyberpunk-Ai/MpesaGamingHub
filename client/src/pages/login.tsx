@@ -64,7 +64,7 @@ export default function Login() {
               <Trophy className="h-6 w-6 text-primary-foreground" />
             </div>
             <span className="font-display text-2xl font-bold tracking-tight">
-              GHX<span className="text-primary">Gaming</span>
+              Game<span className="text-primary">Flex</span>
             </span>
           </Link>
           <h1 className="font-display text-3xl font-bold">Welcome Back</h1>

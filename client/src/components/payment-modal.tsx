@@ -35,7 +35,7 @@ interface PaymentModalProps {
 }
 
 const PAYBILL_NUMBER = "247247";
-const ACCOUNT_NUMBER = "GHX-GAMING";
+const ACCOUNT_NUMBER = "GAMEFLEX";
 
 export function PaymentModal({ tournament, open, onClose }: PaymentModalProps) {
   const [step, setStep] = useState<"instructions" | "verify" | "success">("instructions");

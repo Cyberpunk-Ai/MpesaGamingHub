@@ -165,7 +165,7 @@ export default function Support() {
                 <p className="text-sm text-muted-foreground">Chat with us directly</p>
               </div>
               <a
-                href="https://wa.me/254700000000?text=Hi! I need help with GHX Gaming"
+                href="https://wa.me/254704208394?text=Hi! I need help with GameFlex"
                 target="_blank"
                 rel="noopener noreferrer"
               >
