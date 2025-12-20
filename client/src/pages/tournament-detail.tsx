@@ -41,6 +41,7 @@ export default function TournamentDetail() {
 
   const { data: tournament, isLoading } = useQuery<TournamentDetailData>({
     queryKey: [`/api/tournaments/${slug}`],
+    enabled: !!slug,
   });
 
   const { data: myRegistrations } = useQuery<Registration[]>({
