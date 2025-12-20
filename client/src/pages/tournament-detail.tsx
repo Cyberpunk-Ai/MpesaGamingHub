@@ -370,14 +370,85 @@ export default function TournamentDetail() {
                 <Card className="border-border/50">
                   <CardContent className="p-6">
                     {tournament.matches && tournament.matches.length > 0 ? (
-                      <div className="text-center">
-                        <p className="text-muted-foreground">Bracket visualization coming soon</p>
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between mb-4">
+                          <h3 className="font-display font-semibold">Tournament Bracket ({tournament.format?.replace("_", " ")})</h3>
+                          <Badge variant="secondary">
+                            {tournament.matches.length} Match{tournament.matches.length > 1 ? "es" : ""}
+                          </Badge>
+                        </div>
+                        <div className="space-y-3 overflow-x-auto">
+                          {tournament.matches.map((match, idx) => (
+                            <div
+                              key={match.id}
+                              className="p-4 rounded-lg border border-border/50 bg-muted/30 hover:bg-muted/50 transition-colors"
+                              data-testid={`match-${idx}`}
+                            >
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="text-xs font-medium text-muted-foreground uppercase">
+                                  Match {idx + 1} • {match.round} Round
+                                </span>
+                                <Badge
+                                  className={cn(
+                                    match.status === "completed" && "bg-success/20 text-success border-success/30",
+                                    match.status === "in_progress" && "bg-primary/20 text-primary border-primary/30 pulse-live",
+                                    match.status === "pending" && "bg-muted text-muted-foreground border-muted-foreground/30"
+                                  )}
+                                >
+                                  {match.status?.replace("_", " ")}
+                                </Badge>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                {/* Player 1 */}
+                                <div className="flex items-center justify-between p-2 rounded bg-background/50 border border-border/30">
+                                  <span className="text-sm font-medium">
+                                    {match.player1Name || "TBD"}
+                                  </span>
+                                  {match.winner === "player1" ? (
+                                    <Badge className="bg-success/20 text-success">Winner</Badge>
+                                  ) : (
+                                    <span className="text-sm font-display font-bold text-muted-foreground">
+                                      {match.player1Score !== undefined ? match.player1Score : "-"}
+                                    </span>
+                                  )}
+                                </div>
+                                
+                                {/* VS */}
+                                <div className="text-center">
+                                  <span className="text-xs text-muted-foreground font-medium">VS</span>
+                                </div>
+                                
+                                {/* Player 2 */}
+                                <div className="flex items-center justify-between p-2 rounded bg-background/50 border border-border/30">
+                                  <span className="text-sm font-medium">
+                                    {match.player2Name || "TBD"}
+                                  </span>
+                                  {match.winner === "player2" ? (
+                                    <Badge className="bg-success/20 text-success">Winner</Badge>
+                                  ) : (
+                                    <span className="text-sm font-display font-bold text-muted-foreground">
+                                      {match.player2Score !== undefined ? match.player2Score : "-"}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     ) : (
-                      <div className="text-center py-8">
-                        <Trophy className="h-10 w-10 mx-auto text-muted-foreground mb-3" />
-                        <p className="text-muted-foreground">
-                          Bracket will be generated when the tournament starts
+                      <div className="text-center py-12">
+                        <Trophy className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                        <h3 className="font-display font-semibold mb-2">Tournament Bracket</h3>
+                        <p className="text-muted-foreground mb-1">
+                          {tournament.status === "upcoming" && "Bracket will be generated when the tournament starts"}
+                          {tournament.status === "live" && "Loading bracket..."}
+                          {tournament.status === "registration_closed" && "Bracket is being prepared"}
+                          {tournament.status === "completed" && "Tournament has ended"}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          Format: {tournament.format?.replace(/_/g, " ")} • {tournament.maxParticipants} participants max
                         </p>
                       </div>
                     )}
