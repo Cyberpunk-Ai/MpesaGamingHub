@@ -40,7 +40,7 @@ export default function TournamentDetail() {
   const [copied, setCopied] = useState(false);
 
   const { data: tournament, isLoading } = useQuery<TournamentDetailData>({
-    queryKey: ["/api/tournaments", slug],
+    queryKey: [`/api/tournaments/${slug}`],
   });
 
   const { data: myRegistrations } = useQuery<Registration[]>({
