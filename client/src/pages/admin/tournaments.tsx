@@ -431,6 +431,32 @@ export default function AdminTournaments() {
                         />
                       </div>
 
+                      <div className="space-y-2">
+                        <FormLabel>Tournament Banner Image</FormLabel>
+                        {bannerPreview && (
+                          <div className="relative aspect-video rounded-lg overflow-hidden mb-2">
+                            <img src={bannerPreview} alt="Preview" className="w-full h-full object-cover" />
+                          </div>
+                        )}
+                        <Input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              const reader = new FileReader();
+                              reader.onload = (event) => {
+                                const base64 = event.target?.result as string;
+                                setBannerPreview(base64);
+                                form.setValue("bannerImage", base64);
+                              };
+                              reader.readAsDataURL(file);
+                            }
+                          }}
+                          data-testid="input-banner-image"
+                        />
+                      </div>
+
                       <Button
                         type="submit"
                         className="w-full"

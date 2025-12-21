@@ -44,6 +44,7 @@ const listingSchema = z.object({
   category: z.string().min(1, "Select a category"),
   price: z.coerce.number().min(1, "Price must be at least 1"),
   contactWhatsapp: z.string().min(10, "Enter valid WhatsApp number"),
+  imageUrl: z.string().optional(),
 });
 
 type ListingFormData = z.infer<typeof listingSchema>;
@@ -66,6 +67,7 @@ export default function Marketplace() {
   const [selectedGame, setSelectedGame] = useState("all");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string>("");
 
   const { data: listings, isLoading } = useQuery<ListingWithSeller[]>({
     queryKey: ["/api/marketplace"],
@@ -246,6 +248,32 @@ export default function Marketplace() {
                       </FormItem>
                     )}
                   />
+
+                  <div className="space-y-2">
+                    <FormLabel>Product Image</FormLabel>
+                    {imagePreview && (
+                      <div className="relative aspect-square rounded-lg overflow-hidden mb-2">
+                        <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                      </div>
+                    )}
+                    <Input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          const reader = new FileReader();
+                          reader.onload = (event) => {
+                            const base64 = event.target?.result as string;
+                            setImagePreview(base64);
+                            form.setValue("imageUrl", base64);
+                          };
+                          reader.readAsDataURL(file);
+                        }
+                      }}
+                      data-testid="input-listing-image"
+                    />
+                  </div>
 
                   <FormField
                     control={form.control}
