@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
   LayoutDashboard, CreditCard, Trophy, Users, MessageCircle,
-  ShieldCheck, Plus, Edit2, Trash2, Search, Eye, Zap
+  ShieldCheck, Plus, Edit2, Trash2, Search, Eye, Zap, Image as ImageIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,6 +61,7 @@ const tournamentSchema = z.object({
   format: z.string().min(1, "Select a format"),
   status: z.string().min(1, "Select a status"),
   whatsappGroupLink: z.string().optional(),
+  bannerImage: z.string().optional(),
 });
 
 type TournamentFormData = z.infer<typeof tournamentSchema>;
@@ -93,6 +94,7 @@ export default function AdminTournaments() {
   const [searchQuery, setSearchQuery] = useState("");
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [editTournament, setEditTournament] = useState<Tournament | null>(null);
+  const [bannerPreview, setBannerPreview] = useState<string>("");
 
   const { data: tournaments, isLoading } = useQuery<Tournament[]>({
     queryKey: ["/api/tournaments"],
