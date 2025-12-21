@@ -21,6 +21,8 @@ import Leaderboard from "@/pages/leaderboard";
 import AdminDashboard from "@/pages/admin/index";
 import AdminPayments from "@/pages/admin/payments";
 import AdminTournaments from "@/pages/admin/tournaments";
+import AdminUsers from "@/pages/admin/users";
+import AdminSupport from "@/pages/admin/support";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -39,6 +41,8 @@ function Router() {
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/payments" component={AdminPayments} />
       <Route path="/admin/tournaments" component={AdminTournaments} />
+      <Route path="/admin/users" component={AdminUsers} />
+      <Route path="/admin/support" component={AdminSupport} />
       <Route component={NotFound} />
     </Switch>
   );
